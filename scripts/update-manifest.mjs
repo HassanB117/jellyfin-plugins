@@ -39,7 +39,14 @@ function compareVersionsDesc(a, b) {
 
 function loadPayload() {
     if (process.env.PAYLOAD_JSON) {
-        return JSON.parse(process.env.PAYLOAD_JSON);
+        const parsed = JSON.parse(process.env.PAYLOAD_JSON);
+        if (parsed && typeof parsed === 'object' && (parsed.plugin || parsed.release)) {
+            return {
+                ...(parsed.plugin || {}),
+                ...(parsed.release || {})
+            };
+        }
+        return parsed;
     }
 
     return {

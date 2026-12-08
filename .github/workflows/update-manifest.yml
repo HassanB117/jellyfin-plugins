@@ -98,8 +98,8 @@ jobs:
 
       - name: Commit and push manifest.json
         env:
-          COMMIT_NAME: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.name || inputs.name }}
-          COMMIT_VERSION: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.version || inputs.version }}
+          COMMIT_NAME: ${{ github.event_name == 'repository_dispatch' && (github.event.client_payload.plugin.name || github.event.client_payload.name) || inputs.name }}
+          COMMIT_VERSION: ${{ github.event_name == 'repository_dispatch' && (github.event.client_payload.release.version || github.event.client_payload.version) || inputs.version }}
         run: |
           if git diff --quiet manifest.json; then
             echo "manifest.json is already up to date."
